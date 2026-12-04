@@ -31,7 +31,7 @@ export default function DirectInput() {
         <>
             <div className={`${inputToggle ? 'hidden' : 'block'
                 } overflow-hidden`}>
-                <Button variant="outline" onClick={toggleTextarea}>Type</Button>
+                <Button variant="outline" onClick={toggleTextarea}>Type or paste text</Button>
             </div>
             <div
                 className={`w-1/2 p-2 mb-5 transition-opacity duration-700 ease-in content-between ${inputToggle ? 'visible opacity-100' : 'invisible opacity-0'
@@ -39,11 +39,11 @@ export default function DirectInput() {
             >
                 <Textarea
                     onChange={handleTextarea}
-                    placeholder="Type your text here..."
+                    placeholder="Type or paste your text here"
                 />
                 <div className="flex flex-row-reverse mt-3">
-                    <Button className='ml-3' variant="outline" onClick={toggleTextarea}>Close</Button>
-                    <Button onClick={handleSubmit} type="submit">Submit</Button>
+                    <Button className='ml-3' variant="outline" onClick={toggleTextarea}>Cancel</Button>
+                    <Button onClick={handleSubmit} type="submit">Start translating</Button>
                 </div>
             </div>
         </>
