@@ -12,16 +12,16 @@ export default function NewFile() {
             {fileData.parsed && fileData.parsed.length > 0 ?
                 <>
                     <p className='p-10 mb-10 text-center'>
-                        Time to edit your translation<br />
-                        Your translation will be saved in your browser local storage. You can also download them.
+                        Translate each sentence below.<br />
+                        Your work saves automatically in this browser. Download it as TXT or CSV at any time.
                     </p>
                     <TranslationForm />
                 </>
                 :
                 <>
                     <p className='p-10 mb-10 text-center'>
-                        Upload a text file or type in to start localization.<br />
-                        Chopper will parse your text using SBD(Sentence Boundary Detection).
+                        Add the text you want to translate.<br />
+                        Chopper splits it into sentences so you can work through them one at a time.
                     </p>
                     <FileSubmission />
                 </>
