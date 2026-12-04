@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button'
 import { useState, ChangeEvent, useContext, useEffect } from 'react';
 import { FileContextType, FileContext, FileData } from "@/lib/context";
 import detectSentences from "@/lib/sbd";
+import { parseCsv } from "@/lib/csv";
 
 
 export default function FileUploadButton() {
@@ -23,6 +24,20 @@ export default function FileUploadButton() {
       // Event listener for FileReader, triggers when the file read is complete
       reader.onload = (event) => {
         let text = event.target?.result as string
+
+        // CSV: load saved source/translation pairs instead of splitting sentences
+        if (/\.csv$/i.test(selectedFile.name)) {
+          try {
+            const parsed = parseCsv(text);
+            const name = selectedFile.name.replace(/(_translated)?\.csv$/i, "") + ".txt";
+            setTempFile({ name: name, text: parsed.map(s => s.original).join(" "), parsed: parsed });
+          } catch (err) {
+            alert((err as Error).message);
+            setTempFile({ name: null, text: null, parsed: [] });
+          }
+          return;
+        }
+
         let parsed = detectSentences(text)
         // Save file content to state
         setTempFile({ name: selectedFile.name, text: text, parsed: parsed });
@@ -56,9 +71,9 @@ export default function FileUploadButton() {
 
     <>
       {/* bottun for uploading file*/}
-      <p>.txt</p>
+      <p>.txt or .csv</p>
       <div className="flex w-full max-w-sm items-center space-x-2 p-5">
-        <Input type="file" accept='.txt' placeholder="Up to 5MB" onChange={handleFileChange} />
+        <Input type="file" accept='.txt,.csv' placeholder="Up to 5MB" onChange={handleFileChange} />
 
         {tempFile.name === null ?
           <Button disabled>Submit</Button> :
