@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { useContext, useState } from "react"
 import { FileContext, FileData } from "@/lib/context"
+import { buildCsv } from "@/lib/csv"
 
 
 export default function TranslationForm() {
@@ -74,11 +75,7 @@ export default function TranslationForm() {
   function handleDownloadCsv() {
   if (!fileData.parsed || !fileData.name) return;
 
-  const escape = (value: string) => `"${value.replace(/"/g, '""')}"`;
-  const rows = fileData.parsed.map(s =>
-    [escape(s.original.trim()), escape(s.translation)].join(',')
-  );
-  const csv = '\uFEFF' + ['source,translation', ...rows].join('\r\n');
+  const csv = buildCsv(fileData.parsed);
 
   const baseName = fileData.name.replace(/\.txt$/i, '');
   downloadTextAsFile(`${baseName}_translated.csv`, csv);
