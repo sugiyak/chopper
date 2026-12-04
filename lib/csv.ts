@@ -55,7 +55,7 @@ export function parseCsv(text: string): SentenceObject[] {
     }));
 
   if (sentences.length === 0) {
-    throw new Error("No sentences found. The CSV needs a source column first and a translation column second.");
+    throw new Error("No sentences found in this CSV. Use a file exported from Chopper, or one with source text in the first column and translations in the second.");
   }
   sentences[0].newParagraph = false;
   return sentences;
