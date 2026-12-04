@@ -66,7 +66,8 @@ export default function TranslationForm() {
   function handleDownloadTxt() {
     const combinedText = combineTranslations();
     if (combinedText && fileData.name) { // Ensure fileData.name is not null
-      downloadTextAsFile(fileData.name, combinedText);
+      const baseName = fileData.name.replace(/\.txt$/i, '');
+      downloadTextAsFile(`${baseName}_translated.txt`, combinedText);
     }
   }
 
