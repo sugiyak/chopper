@@ -4,6 +4,7 @@ export type SentenceObject = {
   original: string;
   translation: string;
   tags: string[];
+  newParagraph?: boolean;
 };
 
 
