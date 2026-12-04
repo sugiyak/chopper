@@ -22,7 +22,7 @@ export default function ResumePrevious() {
     }, [])
 
     function handleResume() {
-        if (!previousFile) { alert("Previous file does not have any content."); setPreviousFile(null); return };
+        if (!previousFile) { alert("The saved file is empty, so there is nothing to resume."); setPreviousFile(null); return };
         setFileData(previousFile);
         setPreviousFile(null);
     }
@@ -39,10 +39,10 @@ export default function ResumePrevious() {
             {previousFile ?
                 <>
                     <h1 className='p-10 mb-10 text-center'>
-                        Previous file detected!<br />
-                        Would you like to resume where you left off?
+                        Welcome back! You have a translation in progress.<br />
+                        Pick up where you left off? Starting over deletes it.
                     </h1>
-                    <div><Button className='mr-5' onClick={handleResume}>Yes</Button><Button onClick={handleRemove}>No</Button></div>                </>
+                    <div><Button className='mr-5' onClick={handleResume}>Resume</Button><Button onClick={handleRemove}>Start over</Button></div>                </>
                 :
                 <>
                     <NewFile />
