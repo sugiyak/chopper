@@ -73,11 +73,11 @@ export default function FileUploadButton() {
       {/* bottun for uploading file*/}
       <p>Upload a .txt file, or a Chopper .csv to continue earlier work</p>
       <div className="flex w-full max-w-sm items-center space-x-2 p-5">
-        <Input type="file" accept='.txt,.csv' placeholder="Up to 5MB" onChange={handleFileChange} />
+        <Input className="file:text-foreground" type="file" accept='.txt,.csv' placeholder="Up to 5MB" onChange={handleFileChange} />
 
         {tempFile.name === null ?
-          <Button disabled>Start translating</Button> :
-          <Button onClick={handleSubmit}>Start translating</Button>
+          <Button className="shrink-0" disabled>Start translating</Button> :
+          <Button className="shrink-0" onClick={handleSubmit}>Start translating</Button>
         }
       </div>
     </>
