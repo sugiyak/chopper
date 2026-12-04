@@ -13,14 +13,14 @@ export default function NewFile() {
                 <>
                     <p className='p-10 mb-10 text-center'>
                         Time to edit your translation<br />
-                        You translation will be saved in your browser local storage. You can also download them.
+                        Your translation will be saved in your browser local storage. You can also download them.
                     </p>
                     <TranslationForm />
                 </>
                 :
                 <>
                     <p className='p-10 mb-10 text-center'>
-                        Upload a text file or type in to start localizatoin.<br />
+                        Upload a text file or type in to start localization.<br />
                         Chopper will parse your text using SBD(Sentence Boundary Detection).
                     </p>
                     <FileSubmission />
