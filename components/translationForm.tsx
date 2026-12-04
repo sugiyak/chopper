@@ -58,7 +58,7 @@ export default function TranslationForm() {
   function combineTranslations() {
     if (fileData.parsed) {
       // Combine all translations into one string, separated by a space or other delimiter
-      return fileData.parsed.map(sentence => sentence.translation).join(' ');
+      return fileData.parsed.map((s, i) => (i === 0 ? '' : s.newParagraph ? '\n\n' : ' ') + s.translation).join('');
     }
     return '';
   }
