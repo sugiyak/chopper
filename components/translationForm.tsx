@@ -63,13 +63,26 @@ export default function TranslationForm() {
     return '';
   }
 
-  function handleDownload() {
+  function handleDownloadTxt() {
     const combinedText = combineTranslations();
     if (combinedText && fileData.name) { // Ensure fileData.name is not null
       downloadTextAsFile(fileData.name, combinedText);
     }
   }
 
+  function handleDownloadCsv() {
+  if (!fileData.parsed || !fileData.name) return;
+
+  const escape = (value: string) => `"${value.replace(/"/g, '""')}"`;
+  const rows = fileData.parsed.map(s =>
+    [escape(s.original.trim()), escape(s.translation)].join(',')
+  );
+  const csv = '\uFEFF' + ['source,translation', ...rows].join('\r\n');
+
+  const baseName = fileData.name.replace(/\.txt$/i, '');
+  downloadTextAsFile(`${baseName}_translated.csv`, csv);
+  }
+  
   function handleNewFile() {
   if (!window.confirm("Start a new file? Your current translation will be deleted. Download it first if you want to keep it.")) return;
   localStorage.removeItem("chopper_current_file");
