@@ -12,7 +12,7 @@ You write the translations yourself. Chopper does not machine-translate.
 - **Continue saved work:** import a CSV exported from Chopper to pick up where you left off, on any computer
 - **Automatic sentence splitting** using Sentence Boundary Detection ([`sbd`](https://www.npmjs.com/package/sbd))
 - **Side-by-side context:** each source sentence sits above its translation box
-- **Copy Source:** fill a translation box with the original sentence, then edit it
+- **Copy source text:** fill a translation box with the original sentence, then edit it
 - **Auto-save:** translations are stored in `localStorage` on every change
 - **Resume:** reopen the app and continue where you left off
 - **Two export formats:** TXT for the finished translation, CSV for source and translation pairs
@@ -21,12 +21,12 @@ You write the translations yourself. Chopper does not machine-translate.
 ## How to use
 
 1. Open [Chopper](https://sugiyak.github.io/chopper/).
-2. Upload a `.txt` file (or a Chopper `.csv` to continue earlier work) and click **Submit**, or click **Type**, enter your text and click **Submit**.
+2. Upload a `.txt` file (or a Chopper `.csv` to continue earlier work) and click **Start translating**, or click **Type or paste text**, enter your text and click **Start translating**.
 3. Enter a translation under each sentence.
 4. Click **Download TXT** or **Download CSV** to save the result.
 5. To translate something else, click **Start New File**. This deletes the current translation, so download it first.
 
-When you return, choose **Yes** to resume the saved work or **No** to delete it and start over.
+When you return, choose **Resume** to continue the saved work or **Start over** to delete it.
 
 ## Export formats
 
