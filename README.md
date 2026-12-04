@@ -17,6 +17,7 @@ You write the translations yourself. Chopper does not machine-translate.
 - **Resume:** reopen the app and continue where you left off
 - **Two export formats:** TXT for the finished translation, CSV for source and translation pairs
 - **Start New File:** clear the current document, after a confirmation, and begin another
+- **Dark mode:** follows your device setting, with a toggle in the top-right corner that remembers your choice
 
 ## How to use
 
@@ -93,6 +94,7 @@ components/fileSubmittion.tsx    Upload and typing options
 components/fileUploadButton.tsx  .txt file upload
 components/directInput.tsx       Direct text entry
 components/translationForm.tsx   Sentence editor, exports and new file
+components/themeToggle.tsx       Light and dark mode switch
 lib/sbd.ts                       Splits text into paragraphs and sentences
 lib/csv.ts                       Builds and parses CSV files
 lib/context.ts                   Shared types and React context
