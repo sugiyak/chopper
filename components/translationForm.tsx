@@ -82,7 +82,7 @@ export default function TranslationForm() {
   }
   
   function handleNewFile() {
-  if (!window.confirm("Start a new file? Your current translation will be deleted. Download it first if you want to keep it.")) return;
+  if (!window.confirm("Start a new file? This deletes your current translation, so download it first if you want to keep it.")) return;
   localStorage.removeItem("chopper_current_file");
   setFileData({ name: null, text: null, parsed: [] });
   }
@@ -100,11 +100,11 @@ export default function TranslationForm() {
             <div className={`w-1/2 p-2 my-16 content-between`} key={i}>
               <p className="mb-3">{obj.original}</p>
               <Textarea
-                placeholder="Enter your translation here"
+                placeholder="Your translation"
                 onChange={e => saveTranslation(i, e.target.value)}
                 value={obj.translation || ''}
               />
-              <Button className="mt-3" variant="outline" onClick={() => handleCopy(i, obj.original)}>Copy Source</Button>
+              <Button className="mt-3" variant="outline" onClick={() => handleCopy(i, obj.original)}>Copy source text</Button>
             </div>
           )
         }) ?? null}
