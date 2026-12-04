@@ -93,7 +93,8 @@ export default function TranslationForm() {
     <>
       <div className="flex gap-3">
         <Button variant="outline" onClick={handleNewFile}>Start New File</Button>
-        <Button onClick={handleDownload}>Download</Button>
+        <Button onClick={handleDownloadTxt}>Download TXT</Button>
+        <Button onClick={handleDownloadCsv}>Download CSV</Button>
       </div>
       {
         fileData.parsed?.map((obj, i) => {
