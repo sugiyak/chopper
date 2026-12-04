@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FileContext, FileData } from "@/lib/context"
 import ResumePrevious from '@/components/resumePrevious';
+import ThemeToggle from '@/components/themeToggle';
 
 
 export default function Home() {
@@ -10,7 +11,8 @@ export default function Home() {
     <main
       className={`container flex min-h-screen flex-col items-center`}
     >
-      <header className="p-10 m-10 text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">Chopper</header>
+      <ThemeToggle />
+      <header className="p-10 m-10 text-4xl font-extrabold leading-none tracking-tight text-foreground md:text-5xl lg:text-6xl">Chopper</header>
 
       <FileContext.Provider value={[fileData, setFileData]}>
         <ResumePrevious />
