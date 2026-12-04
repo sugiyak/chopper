@@ -69,10 +69,19 @@ export default function TranslationForm() {
       downloadTextAsFile(fileData.name, combinedText);
     }
   }
+
+  function handleNewFile() {
+  if (!window.confirm("Start a new file? Your current translation will be deleted. Download it first if you want to keep it.")) return;
+  localStorage.removeItem("chopper_current_file");
+  setFileData({ name: null, text: null, parsed: [] });
+  }
   // 
   return (
     <>
-      <Button onClick={handleDownload}>Download</Button>
+      <div className="flex gap-3">
+        <Button variant="outline" onClick={handleNewFile}>Start New File</Button>
+        <Button onClick={handleDownload}>Download</Button>
+      </div>
       {
         fileData.parsed?.map((obj, i) => {
           return (
