@@ -8,7 +8,7 @@ export default function FileSubmission() {
       {/* bottun for uploading file*/}
       <FileUploadButton />
 
-      <p className="p-5 mb-5">Or...</p>
+      <p className="p-5 mb-5">or</p>
 
       {/* Textarea to type in text directly*/}
       <DirectInput />
