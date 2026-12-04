@@ -6,14 +6,13 @@ type TranslationObject = {
     tags: string[];
   };
 
-export default function detectSentences(text: string){
-    const optional_options = {};
-    const sentences = tokenizer.sentences(text, optional_options);
-    const objectsInArray: TranslationObject[] = sentences.map((sentence:string) => ({
-        original: sentence,
-        translation: "",
-        tags: []
-      }));
-     
-    return objectsInArray;
+export default function detectSentences(text: string) {
+  return text.trim().split(/\n\s*\n/).flatMap((paragraph, p) =>
+    tokenizer.sentences(paragraph, {}).map((sentence: string, i: number) => ({
+      original: sentence,
+      translation: "",
+      tags: [] as string[],
+      newParagraph: p > 0 && i === 0,
+    }))
+  );
 }
